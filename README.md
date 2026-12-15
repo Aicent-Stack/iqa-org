@@ -1,6 +1,6 @@
 # iqa-org
 
-> **Protocol base of the** [Aicent compute floor](https://aicent.com/compute/) — every receipt on the floor is an `iqa://`-addressed, Ed25519-stamped artifact. Verify one yourself in thirty seconds at the [verify walkthrough](https://compute.aicent.com/verify/).
+> **Protocol base of the** [Aicent compute floor](https://compute.aicent.com/) — every receipt on the floor is an `iqa://`-addressed, Ed25519-stamped artifact. Verify one yourself in thirty seconds at the [verify walkthrough](https://compute.aicent.com/verify/).
 **IQA for Rust: `iqa://` subject-attestation addressing, `IQA_ROUTE`
 derivation, AICENT-009 sec. 11.3 action safety classes, the AE-128 fixed
 attestation envelope -- and the published conformance vectors that prove an
