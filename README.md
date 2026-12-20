@@ -180,13 +180,15 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
   (ticket **#1459963**). (The sibling `rttp` scheme is registered:
   Provisional, CRI 27.)
 * **Internet-Draft (IETF)** -- under IETF review as the combined Individual
-  Submission Internet-Draft `draft-li-rttp-iqa-addressing` (revision -03,
-  44 pp., 2026-11-21, informational -- both schemes, one document):
+  Submission Internet-Draft `draft-li-rttp-iqa-addressing` (revision -04,
+  54 pp., 2026-12-20, informational -- both schemes, one document):
   https://datatracker.ietf.org/doc/draft-li-rttp-iqa-addressing/ .
-  TXT sha256 `73470850daae844c51f281d6acf6d74419bb1b8c762270f1c411469c78cbc52c`.
+  TXT sha256 `c2df169d67bf7a0688c5fbd1a2fac852511639f33d2e52b3863536792d678992`.
   The vector sets shipped in the published packages cite revision -02
-  (TXT sha256 `02491c5a...`); revision -03 preserves the section
-  numbering, so every citation remains valid.
+  (TXT sha256 `02491c5a...`); revision -04 preserves the section
+  numbering, closed sets, refusal priorities and wire encodings, so every
+  citation remains valid. Revision -03 (44 pp., 2026-11-21) remains a
+  submitted historical snapshot.
   An Internet-Draft is a working document -- it is not an IETF standard and
   carries no IETF endorsement.
 * **Conformance records** -- sealed runs and vector families:
@@ -197,7 +199,7 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
   the four-state standing vocabulary is normative since v1.2.9, sec. 11.1.1.
 * **Attestation envelope** -- `SPEC/IQA-URI-ATTEST-v1.2.6.md` sec. 5, a **draft**.
 * **AE-128** -- normative layout: draft-li-rttp-iqa-addressing-02 sec. 7.2
-  (incorporated into the I-D; re-anchored 2026-11-09; revision -03 preserves the numbering). The companion draft
+  (incorporated into the I-D; re-anchored 2026-11-09; revision -04 preserves the numbering and wire bytes). The companion draft
   v0.3 (`ae128-draft-v0.3.md`) remains the historical parameter sheet.
   Implemented here to the byte against the published vector.
 
@@ -244,6 +246,30 @@ about:
 2. **sec. 5.1 -- organ names as roles.** `forge` / `tss` / `gateway` are
    anchored as roles of the addressing model, not operators. The crate
    already treats them as a closed set; nothing changes.
+
+Where this crate and the I-D disagree, **the I-D wins and the crate is
+wrong.** Please report it.
+
+## Notes on revision -04 (2026-12-20)
+
+Revision -04 (2026-12-20, 54 pp.) preserves the section numbering of -02/-03;
+nothing in this crate changes. Four -04 additions are worth knowing about:
+
+1. **sec. 6.5 -- sealed records.** An archived answer is verified on the
+   evidence axis; the live-lease rejection of sec. 7.2 step (2) is omitted
+   for a sealed record, which makes no freshness claim after the instant
+   of sealing. The crate's freshness check stays as it is for live answers.
+2. **sec. 8.2.1 / 8.2.2 -- scoped seal keys and Organ Authorization.**
+   A root authority MAY delegate a scoped signing key and bind it to an
+   authorization credential; verification stays offline. This crate's
+   keyed envelope is unchanged; the public-material signature layer is a
+   separate implementation instance.
+3. **sec. 7.2 -- minimum standing meanings.** The four standing values
+   keep their byte encodings and closed set; genesis is the trust anchor
+   where the two schemes meet, not a fourth life-cycle state.
+4. **sec. 11.3 -- a requested refusal-reason registry.** The closed
+   vocabulary and its priority order are unchanged; registration is a
+   registry request, not a standard or adoption claim.
 
 Where this crate and the I-D disagree, **the I-D wins and the crate is
 wrong.** Please report it.
