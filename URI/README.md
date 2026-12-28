@@ -15,10 +15,12 @@ implementation is right.**
 $ cargo test
 ...
 test result: ok. 18 passed; 0 failed; 0 ignored
+test result: ok. 2 passed; 0 failed; 0 ignored (doc-tests)
 
 $ cargo test --features ed25519
 ...
 test result: ok. 20 passed; 0 failed; 0 ignored
+test result: ok. 2 passed; 0 failed; 0 ignored (doc-tests)
 ```
 
 That is the point of this crate. A specification is worth exactly what an
@@ -26,8 +28,7 @@ independent implementation can reproduce from it -- so instead of asking you to
 believe a table of numbers, this ships the vectors and replays them locally:
 the conformance vector set (`8 positive URIs + 18 fail-closed rejections +
 5 safety rows + the Ed25519 envelope vector`), plus the **AE-128 published
-vector** -- reproduced byte for byte from the companion draft's documented
-parameters -- behind a fail-closed structural matrix and a full-frame
+vector** -- reproduced byte for byte from the draft-04 sec. 7.2.1 parameters (AE128-VECTOR-1; `ae128-draft-v0.3.md` is the historical parameter sheet) -- behind a fail-closed structural matrix and a full-frame
 authentication tamper matrix. Offline, no account, no network.
 
 The three implementations -- Python (`pip install iqa-org`), JavaScript
@@ -125,13 +126,13 @@ assert_eq!(r.frame.unwrap().standing_name(), Some("radiant"));
 Fixed offsets, HMAC-SHA256 over the whole frame with the attestation field
 zeroed, the standing closed set at offset 80, constant-time compare, zero
 dependencies. The published vector (`envelope::vector_1_frame()`) reproduces
-byte for byte against the companion draft's parameters -- and against the
+byte for byte against the draft-04 sec. 7.2.1 parameters -- and against the
 Python and JavaScript implementations.
 
 ### Attestation envelope (feature `ed25519`)
 
 ```toml
-iqa-org = { version = "1.3.2", features = ["ed25519"] }
+iqa-org = { version = "1.4.0", features = ["ed25519"] }
 ```
 
 Ed25519, self-certifying (`AID = SHA-256(public key)`), domain prefix
@@ -151,10 +152,10 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
 | OK **IQA_ROUTE derivation** | Real (SPEC sec. 3, decision D1). |
 | OK **Action safety classes** | Real, and specified (sec. 11.3). |
 | OK **Attestation envelope** | Real, and specified (draft) -- feature `ed25519`. |
-| OK **AE-128 fixed envelope** | Real, and specified (draft-02 sec. 7.2) -- default build, zero dependencies. |
+| OK **AE-128 fixed envelope** | Real, and specified (draft-04 sec. 7.2 / sec. 7.2.1) -- default build, zero dependencies. |
 | NO **Dereferencing / resolver service** | Not here. The codec computes; *answering* a standing read is an Organ's job (AICENT-009-C sec. 3). |
 | NO **Staking, tiers, vitality** | Operator economics and telemetry -- AICENT-009 narrative, no cryptographic object here. |
-| NO **Post-quantum Lattice Guard** | AICENT-009 sec. 12 #11 schedules it for v1.4.0; no implementation exists. |
+| NO **Post-quantum Lattice Guard** | AICENT-009 sec. 12 #11 listed it as a historical plan for v1.4.0; no implementation exists. |
 | NO **Confidentiality** | Signing is not encryption. |
 
 ---
@@ -163,7 +164,7 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
 
 | Ecosystem | Name | Status |
 |:---|:---|:---|
-| crates.io | `iqa-org` | **this crate** -- `1.3.2`; the first formal (non-pre-release) publication was `1.3.1`; the earlier `1.2.8-alpha` remains published and is not yanked |
+| crates.io | `iqa-org` | **this crate** -- `1.4.0`; the first formal (non-pre-release) publication was `1.3.1`; the earlier `1.2.8-alpha` remains published and is not yanked |
 | PyPI | **`iqa-org`** | **published** -- the Python reference implementation; `pip install iqa-org` (`import iqa`) |
 | npm | **`@aicent/iqa`** | **published** -- the JavaScript independent implementation |
 
@@ -171,26 +172,37 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
 
 ## Specification status
 
-* **`iqa` URI scheme** -- **registered**: IANA "URI Schemes" registry,
+* **`iqa` URI scheme** -- **submitted / Provisional / under review**: IANA "URI Schemes" registry,
   Provisional, **CRI 28** (2026-10-13), submitted under RFC 7595
-  (ticket **#1459963**). (The sibling `rttp` scheme is registered:
-  Provisional, CRI 27.)
+  (ticket **#1459963**). (The sibling `rttp` scheme is submitted / Provisional / under review:
+  CRI 27.)
 * **Internet-Draft (IETF)** -- under IETF review as the combined Individual
-  Submission Internet-Draft `draft-li-rttp-iqa-addressing` (revision -02,
-  40 pp., 2026-11-01, informational -- both schemes, one document):
+  Submission Internet-Draft `draft-li-rttp-iqa-addressing` (revision -04,
+  54 pp., 2026-12-20, informational -- both schemes, one document):
   https://datatracker.ietf.org/doc/draft-li-rttp-iqa-addressing/ .
-  TXT sha256 `02491c5a59d1e7471be04e8e0d4933dfc22ce19f9b054ead0aa449d6b4485044`.
+  TXT sha256 `c2df169d67bf7a0688c5fbd1a2fac852511639f33d2e52b3863536792d678992`.
   An Internet-Draft is a working document -- it is not an IETF standard and
   carries no IETF endorsement.
 * **Conformance records** -- sealed runs and vector families:
   https://iqa.org/conformance/ ; the published vector sets are pinned at
   https://iqa.org/challenge/ .
+
+  **Corpus distinction.** The 35-vector challenge is the frozen v1.3.x package corpus; draft-04 semantic conformance (sealed records §6.5, scoped seal keys §8.2.1, Organ Authorization credential §8.2.2, refusal reasons §8.1/§11.3) is recorded at https://iqa.org/conformance/ .
+
+### Freshness, lease and consumer validity (three distinct checks)
+
+* **Envelope timestamp skew** (`attest::verify_attestation(..., check_freshness=true)`): transport/replay freshness of the Ed25519 JSON envelope against the 120-second timestamp-skew window of `envelope.ts`. This does NOT evaluate any verdict date.
+* **AE-128 embedded lease** (`envelope::verify(&frame, key, now, check_lease)`): `check_lease=true` checks the in-band `lease_expiry` (draft-04 §6.1, inclusive boundary); `check_lease=false` is archival mode (§6.5), verifying the sealed record on the evidence axis only.
+* **Consumer-layer `verdict.lease_until`**: a date-level value bound through `subject_uri`, evaluated by the consuming application, not by `verify_attestation`.
+
+Offline verification under a committed key establishes integrity under that key only (draft-04 §7.2: it does not by itself constitute reliance or authorisation; the key-to-operator binding requires its own check).
+
 * **URI grammar** -- AICENT-009 sec. 10.2 (frozen; this crate adds no syntax).
 * **Dereference safety** -- AICENT-009 sec. 11 (closed sets and safety classes);
   the four-state standing vocabulary is normative since v1.2.9, sec. 11.1.1.
 * **Attestation envelope** -- `SPEC/IQA-URI-ATTEST-v1.2.6.md` sec. 5, a **draft**.
-* **AE-128** -- normative layout: draft-li-rttp-iqa-addressing-02 sec. 7.2
-  (incorporated into the I-D; re-anchored 2026-11-09). The companion draft
+* **AE-128** -- normative layout: draft-li-rttp-iqa-addressing-04 sec. 7.2 / sec. 7.2.1
+  (incorporated into the I-D; re-anchored in draft-04, 2026-12-20). The companion draft
   v0.3 (`ae128-draft-v0.3.md`) remains the historical parameter sheet.
   Implemented here to the byte against the published vector.
 

@@ -9,6 +9,10 @@ implementation is right.**
 In the two-scheme line: `iqa` states **whether**; the sibling
 [`rttp`](https://github.com/Aicent-Stack/rttp) crate's `rttp` scheme resolves
 **where & when** -- and where the two agree, action begins.
+The 1.4.0 release line is archived at [`URI/V1.4.0/`](URI/V1.4.0/)
+(Python, JavaScript and Rust sources, published vectors and changelogs),
+published to PyPI / npm / crates.io and byte-verified at
+https://iqa.org/downloads/#packages .
 [AICENT-009 sec. 10](https://iqa.org/URI/) - sec. 11 - spec v1.2.6 - zero dependencies (default build) - `#![forbid(unsafe_code)]`
 
 ---
@@ -135,7 +139,7 @@ Python and JavaScript implementations.
 ### Attestation envelope (feature `ed25519`)
 
 ```toml
-iqa-org = { version = "1.3.2", features = ["ed25519"] }
+iqa-org = { version = "1.4.0", features = ["ed25519"] }
 ```
 
 Ed25519, self-certifying (`AID = SHA-256(public key)`), domain prefix
@@ -158,7 +162,7 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
 | OK **AE-128 fixed envelope** | Real, and specified (draft-02 sec. 7.2) -- default build, zero dependencies. |
 | NO **Dereferencing / resolver service** | Not here. The codec computes; *answering* a standing read is an Organ's job (AICENT-009-C sec. 3). |
 | NO **Staking, tiers, vitality** | Operator economics and telemetry -- AICENT-009 narrative, no cryptographic object here. |
-| NO **Post-quantum Lattice Guard** | AICENT-009 sec. 12 #11 schedules it for v1.4.0; no implementation exists. |
+| NO **Post-quantum Lattice Guard** | AICENT-009 sec. 12 #11 listed it as a historical plan for v1.4.0; no implementation exists. |
 | NO **Confidentiality** | Signing is not encryption. |
 
 ---
@@ -167,7 +171,7 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
 
 | Ecosystem | Name | Status |
 |:---|:---|:---|
-| crates.io | `iqa-org` | **this crate** -- `1.3.2`; the first formal (non-pre-release) publication was `1.3.1`; the earlier `1.2.8-alpha` remains published and is not yanked |
+| crates.io | `iqa-org` | **this crate** -- `1.4.0`; the first formal (non-pre-release) publication was `1.3.1`; the earlier `1.2.8-alpha` remains published and is not yanked |
 | PyPI | **`iqa-org`** | **published** -- the Python reference implementation; `pip install iqa-org` (`import iqa`) |
 | npm | **`@aicent/iqa`** | **published** -- the JavaScript independent implementation |
 

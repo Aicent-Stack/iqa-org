@@ -1,0 +1,17 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include pyproject.toml
+
+# The published conformance vectors are package data, so the self-test works
+# offline from an installed distribution.
+recursive-include src/iqa/vectors *.json
+
+# Build and cache noise.
+global-exclude *.py[cod]
+global-exclude __pycache__/*
+prune src/iqa_org.egg-info
+prune .venv
+prune .venv-clean
+prune dist
+prune build
