@@ -34,7 +34,7 @@ independent implementation can reproduce from it -- so instead of asking you to
 believe a table of numbers, this ships the vectors and replays them locally:
 the conformance vector set (`8 positive URIs + 18 fail-closed rejections +
 5 safety rows + the Ed25519 envelope vector`), plus the **AE-128 published
-vector** -- reproduced byte for byte from the companion draft's documented
+vector** -- reproduced byte for byte from the draft-04 sec. 7.2.1 documented
 parameters -- behind a fail-closed structural matrix and a full-frame
 authentication tamper matrix. Offline, no account, no network.
 
@@ -133,7 +133,7 @@ assert_eq!(r.frame.unwrap().standing_name(), Some("radiant"));
 Fixed offsets, HMAC-SHA256 over the whole frame with the attestation field
 zeroed, the standing closed set at offset 80, constant-time compare, zero
 dependencies. The published vector (`envelope::vector_1_frame()`) reproduces
-byte for byte against the companion draft's parameters -- and against the
+byte for byte against the draft-04 sec. 7.2.1 parameters -- and against the
 Python and JavaScript implementations.
 
 ### Attestation envelope (feature `ed25519`)
@@ -159,7 +159,7 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
 | OK **IQA_ROUTE derivation** | Real (SPEC sec. 3, decision D1). |
 | OK **Action safety classes** | Real, and specified (sec. 11.3). |
 | OK **Attestation envelope** | Real, and specified (draft) -- feature `ed25519`. |
-| OK **AE-128 fixed envelope** | Real, and specified (draft-02 sec. 7.2) -- default build, zero dependencies. |
+| OK **AE-128 fixed envelope** | Real, and specified (draft-04 sec. 7.2 / sec. 7.2.1) -- default build, zero dependencies. |
 | NO **Dereferencing / resolver service** | Not here. The codec computes; *answering* a standing read is an Organ's job (AICENT-009-C sec. 3). |
 | NO **Staking, tiers, vitality** | Operator economics and telemetry -- AICENT-009 narrative, no cryptographic object here. |
 | NO **Post-quantum Lattice Guard** | AICENT-009 sec. 12 #11 listed it as a historical plan for v1.4.0; no implementation exists. |
@@ -179,10 +179,7 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
 
 ## Specification status
 
-* **`iqa` URI scheme** -- **registered**: IANA "URI Schemes" registry,
-  Provisional, **CRI 28** (2026-10-13), submitted under RFC 7595
-  (ticket **#1459963**). (The sibling `rttp` scheme is registered:
-  Provisional, CRI 27.)
+* **IANA Provisional CRI 27/28.**
 * **Internet-Draft (IETF)** -- under IETF review as the combined Individual
   Submission Internet-Draft `draft-li-rttp-iqa-addressing` (revision -04,
   54 pp., 2026-12-20, informational -- both schemes, one document):
@@ -202,8 +199,8 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
 * **Dereference safety** -- AICENT-009 sec. 11 (closed sets and safety classes);
   the four-state standing vocabulary is normative since v1.2.9, sec. 11.1.1.
 * **Attestation envelope** -- `SPEC/IQA-URI-ATTEST-v1.2.6.md` sec. 5, a **draft**.
-* **AE-128** -- normative layout: draft-li-rttp-iqa-addressing-02 sec. 7.2
-  (incorporated into the I-D; re-anchored 2026-11-09; revision -04 preserves the numbering and wire bytes). The companion draft
+* **AE-128** -- normative layout: draft-li-rttp-iqa-addressing-04 sec. 7.2 / sec. 7.2.1
+  (incorporated into the I-D; re-anchored in draft-04, 2026-12-20). The companion draft
   v0.3 (`ae128-draft-v0.3.md`) remains the historical parameter sheet.
   Implemented here to the byte against the published vector.
 
