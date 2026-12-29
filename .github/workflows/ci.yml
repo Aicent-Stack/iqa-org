@@ -81,10 +81,6 @@ jobs:
         exclude:
           - os: ubuntu-latest
             python: '3.9'
-          # Temporary 2026-12-28: GitHub-hosted macos-latest runner did not come
-          # online for this leg across five attempts. Restore when idle.
-          - os: macos-latest
-            python: '3.14'
         include:
           - os: ubuntu-22.04
             python: '3.9'
