@@ -181,15 +181,16 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
 
 * **IANA Provisional CRI 27/28.**
 * **Internet-Draft (IETF)** -- under IETF review as the combined Individual
-  Submission Internet-Draft `draft-li-rttp-iqa-addressing` (revision -04,
-  54 pp., 2026-12-20, informational -- both schemes, one document):
-  https://datatracker.ietf.org/doc/draft-li-rttp-iqa-addressing/ .
-  TXT sha256 `c2df169d67bf7a0688c5fbd1a2fac852511639f33d2e52b3863536792d678992`.
+  Submission Internet-Draft `draft-li-rttp-iqa-addressing` (revision -05,
+  64 pp., 2027-01-01, informational -- both schemes, one document):
+  https://datatracker.ietf.org/doc/html/draft-li-rttp-iqa-addressing-05 .
+  TXT sha256 `6f73d08dedc2f6918d59723b323049503b316bf193798f500a5640a8b421f19a`.
   The vector sets shipped in the published packages cite revision -02
-  (TXT sha256 `02491c5a...`); revision -04 preserves the section
-  numbering, closed sets, refusal priorities and wire encodings, so every
-  citation remains valid. Revision -03 (44 pp., 2026-11-21) remains a
-  submitted historical snapshot.
+  (TXT sha256 `02491c5a...`); revision -04 (54 pp., 2026-12-20) is the
+  v1.4.0 release reading, and -05 preserves the section numbering, closed
+  sets, refusal priorities and wire encodings, so every citation remains
+  valid. Revision -03 (44 pp., 2026-11-21) remains a submitted historical
+  snapshot.
   An Internet-Draft is a working document -- it is not an IETF standard and
   carries no IETF endorsement.
 * **Conformance records** -- sealed runs and vector families:
@@ -199,8 +200,9 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
 * **Dereference safety** -- AICENT-009 sec. 11 (closed sets and safety classes);
   the four-state standing vocabulary is normative since v1.2.9, sec. 11.1.1.
 * **Attestation envelope** -- `SPEC/IQA-URI-ATTEST-v1.2.6.md` sec. 5, a **draft**.
-* **AE-128** -- normative layout: draft-li-rttp-iqa-addressing-04 sec. 7.2 / sec. 7.2.1
-  (incorporated into the I-D; re-anchored in draft-04, 2026-12-20). The companion draft
+* **AE-128** -- normative layout: draft-li-rttp-iqa-addressing-05 sec. 7.2 / sec. 7.2.1
+  (incorporated into the I-D; re-anchored in draft-04, 2026-12-20 and
+  carried unchanged in draft-05, 2027-01-01). The companion draft
   v0.3 (`ae128-draft-v0.3.md`) remains the historical parameter sheet.
   Implemented here to the byte against the published vector.
 
@@ -247,6 +249,20 @@ about:
 2. **sec. 5.1 -- organ names as roles.** `forge` / `tss` / `gateway` are
    anchored as roles of the addressing model, not operators. The crate
    already treats them as a closed set; nothing changes.
+
+Where this crate and the I-D disagree, **the I-D wins and the crate is
+wrong.** Please report it.
+
+## Notes on revision -05 (2027-01-01)
+
+Revision -05 (2027-01-01, 64 pp.) clarifies the shared addressing model
+(IQA_ROUTE for "iqa" and ROUTE_SHARD for the paired "rttp", with the
+envelope's 16-octet intent_shard equal to that paired ROUTE_SHARD), the
+opaque 8-hex subject label, percent-encoded input rejection, default
+operation as a local standing read, the scoped-key-serial revoke subject,
+and the lease/evidence axis split for sealed records (Appendix G). No
+AE-128 frame byte, section number or published vector changes; the 1.4.0
+packages remain aligned to the -04 release reading.
 
 Where this crate and the I-D disagree, **the I-D wins and the crate is
 wrong.** Please report it.
