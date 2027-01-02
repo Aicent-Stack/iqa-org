@@ -66,7 +66,7 @@ use iqa_org::iqa_uri;
 
 let parsed = iqa_uri::parse("iqa://3f9a1b2c.gateway.iqa").unwrap();
 
-parsed.subject;        // "3f9a1b2c"   -- 8-hex routing short form of the AID
+parsed.subject;        // "3f9a1b2c"   -- 8-hex opaque deployment-derived routing label; IQA_ROUTE is the derived routing value
 parsed.organ;          // "gateway"    -- closed set: forge | tss | gateway
 parsed.action_omitted; // true         -- omitted = standing read (sec. 11.1)
 parsed.action_safe;    // true         -- sec. 11.3
@@ -103,6 +103,10 @@ implementation agrees on it.
 | `audit` | NOT SAFE -- can trigger Authority Ischemia | `false` |
 | `attest` | NOT SAFE -- state transition | `false` |
 | `revoke` | NOT SAFE -- state transition | `false` |
+
+In -05 sec. 5.4 Table 1 and sec. 8.2.1, `revoke` names the serial of a
+scoped seal key rather than a subject routing label; the five safety classes
+above are unchanged.
 
 Per sec. 11.2, dereferencing an `iqa` URI MUST NOT transition any subject's
 standing. Tooling built on this crate MUST gate the three NOT-SAFE verbs
@@ -159,7 +163,7 @@ does not **create** one (AICENT-009 sec. 10.4: parsing is not attestation).
 | OK **IQA_ROUTE derivation** | Real (SPEC sec. 3, decision D1). |
 | OK **Action safety classes** | Real, and specified (sec. 11.3). |
 | OK **Attestation envelope** | Real, and specified (draft) -- feature `ed25519`. |
-| OK **AE-128 fixed envelope** | Real, and specified (draft-04 sec. 7.2 / sec. 7.2.1) -- default build, zero dependencies. |
+| OK **AE-128 fixed envelope** | Real, and specified (draft-05 sec. 7.2 / sec. 7.2.1, carried unchanged from draft-04) -- default build, zero dependencies. |
 | NO **Dereferencing / resolver service** | Not here. The codec computes; *answering* a standing read is an Organ's job (AICENT-009-C sec. 3). |
 | NO **Staking, tiers, vitality** | Operator economics and telemetry -- AICENT-009 narrative, no cryptographic object here. |
 | NO **Post-quantum Lattice Guard** | AICENT-009 sec. 12 #11 listed it as a historical plan for v1.4.0; no implementation exists. |
@@ -253,20 +257,6 @@ about:
 Where this crate and the I-D disagree, **the I-D wins and the crate is
 wrong.** Please report it.
 
-## Notes on revision -05 (2027-01-01)
-
-Revision -05 (2027-01-01, 64 pp.) clarifies the shared addressing model
-(IQA_ROUTE for "iqa" and ROUTE_SHARD for the paired "rttp", with the
-envelope's 16-octet intent_shard equal to that paired ROUTE_SHARD), the
-opaque 8-hex subject label, percent-encoded input rejection, default
-operation as a local standing read, the scoped-key-serial revoke subject,
-and the lease/evidence axis split for sealed records (Appendix G). No
-AE-128 frame byte, section number or published vector changes; the 1.4.0
-packages remain aligned to the -04 release reading.
-
-Where this crate and the I-D disagree, **the I-D wins and the crate is
-wrong.** Please report it.
-
 ## Notes on revision -04 (2026-12-20)
 
 Revision -04 (2026-12-20, 54 pp.) preserves the section numbering of -02/-03;
@@ -287,6 +277,20 @@ nothing in this crate changes. Four -04 additions are worth knowing about:
 4. **sec. 11.3 -- a requested refusal-reason registry.** The closed
    vocabulary and its priority order are unchanged; registration is a
    registry request, not a standard or adoption claim.
+
+Where this crate and the I-D disagree, **the I-D wins and the crate is
+wrong.** Please report it.
+
+## Notes on revision -05 (2027-01-01)
+
+Revision -05 (2027-01-01, 64 pp.) clarifies the shared addressing model
+(IQA_ROUTE for "iqa" and ROUTE_SHARD for the paired "rttp", with the
+envelope's 16-octet intent_shard equal to that paired ROUTE_SHARD), the
+opaque 8-hex subject label, percent-encoded input rejection, default
+operation as a local standing read, the scoped-key-serial revoke subject,
+and the lease/evidence axis split for sealed records (Appendix G). No
+AE-128 frame byte, section number or published vector changes; the 1.4.0
+packages remain aligned to the -04 release reading.
 
 Where this crate and the I-D disagree, **the I-D wins and the crate is
 wrong.** Please report it.
